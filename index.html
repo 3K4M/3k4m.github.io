@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Steady — a mental health space for teens</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FFF8EE;
+    --paper-2:#FFEFDC;
+    --ink:#332A2E;
+    --ink-soft:#6B5F63;
+    --coral:#FF6F5E;
+    --coral-deep:#E8503F;
+    --gold:#FFB84D;
+    --teal:#2EC4B6;
+    --teal-deep:#1E9E92;
+    --lavender:#9C8AD6;
+    --line: rgba(51,42,46,0.12);
+    --radius: 22px;
+    --shadow: 0 10px 30px rgba(51,42,46,0.08);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Nunito Sans', sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    line-height:1.08;
+    color:var(--ink);
+  }
+  a{color:inherit;}
+  .skip-link{
+    position:absolute; left:-999px; top:0; background:var(--ink); color:var(--paper);
+    padding:10px 16px; border-radius:0 0 10px 0; z-index:999;
+  }
+  .skip-link:focus{left:0;}
+  :focus-visible{ outline:3px solid var(--teal-deep); outline-offset:3px; }
+
+  .wrap{ max-width:1080px; margin:0 auto; padding:0 28px; }
+
+  /* NAV */
+  header.site{
+    position:sticky; top:0; z-index:50;
+    background:rgba(255,248,238,0.88);
+    backdrop-filter: blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{ display:flex; align-items:center; justify-content:space-between; padding:16px 28px; max-width:1080px; margin:0 auto; }
+  .logo{ display:flex; align-items:center; gap:9px; font-family:'Fraunces',serif; font-weight:700; font-size:1.25rem; }
+  .logo-mark{
+    width:26px;height:26px; border-radius:50%;
+    background: conic-gradient(from 200deg, var(--coral), var(--gold), var(--teal), var(--coral));
+  }
+  nav ul{ list-style:none; display:flex; gap:28px; margin:0; padding:0; }
+  nav a{ text-decoration:none; font-weight:700; font-size:0.95rem; color:var(--ink-soft); }
+  nav a:hover{ color:var(--coral-deep); }
+  .nav-cta{
+    background:var(--ink); color:var(--paper) !important; padding:9px 18px; border-radius:999px;
+  }
+  .nav-toggle{ display:none; }
+
+  /* HERO */
+  .hero{ padding:76px 0 60px; position:relative; overflow:hidden; }
+  .hero-grid{ display:grid; grid-template-columns:1.1fr 0.9fr; gap:48px; align-items:center; }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px; font-weight:800; font-size:0.8rem;
+    letter-spacing:0.08em; text-transform:uppercase; color:var(--coral-deep);
+    background:#FFE3D9; padding:7px 14px; border-radius:999px; margin-bottom:18px;
+  }
+  .hero h1{ font-size:clamp(2.3rem, 5vw, 3.6rem); margin:0 0 20px; }
+  .hero h1 em{ font-style:normal; color:var(--coral-deep); }
+  .hero p.lead{ font-size:1.15rem; color:var(--ink-soft); max-width:46ch; margin:0 0 30px; }
+  .hero-actions{ display:flex; gap:14px; flex-wrap:wrap; }
+  .btn{
+    display:inline-flex; align-items:center; gap:8px; padding:14px 26px; border-radius:999px;
+    font-weight:800; text-decoration:none; font-size:0.98rem; border:2px solid transparent;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover{ transform:translateY(-2px); }
+  .btn-primary{ background:var(--coral); color:#fff; box-shadow:0 8px 20px rgba(255,111,94,0.35); }
+  .btn-ghost{ background:transparent; border-color:var(--ink); color:var(--ink); }
+
+  .hero-orb{
+    position:relative; aspect-ratio:1; border-radius:50%;
+    background: radial-gradient(circle at 32% 30%, #FFE7B3, var(--gold) 45%, var(--coral) 100%);
+    box-shadow: var(--shadow);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .hero-orb::after{
+    content:""; position:absolute; inset:14%; border-radius:50%;
+    border:2px dashed rgba(255,255,255,0.55);
+  }
+  .hero-orb span{ font-family:'Fraunces',serif; color:#fff; font-size:1rem; font-weight:600; text-align:center; padding:0 20%; }
+
+  section{ padding:64px 0; }
+  .section-head{ max-width:60ch; margin-bottom:40px; }
+  .kicker{ font-weight:800; color:var(--teal-deep); text-transform:uppercase; letter-spacing:0.08em; font-size:0.8rem; }
+  .section-head h2{ font-size:clamp(1.7rem,3.4vw,2.4rem); margin:10px 0 12px; }
+  .section-head p{ color:var(--ink-soft); font-size:1.05rem; }
+
+  /* ISSUES GRID */
+  .issues-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:20px; }
+  .issue-card{
+    background:#fff; border-radius:var(--radius); padding:26px; box-shadow:var(--shadow);
+    border-top:5px solid var(--accent, var(--coral));
+  }
+  .issue-card h3{ font-size:1.15rem; margin:0 0 8px; }
+  .issue-card p{ margin:0; color:var(--ink-soft); font-size:0.96rem; }
+  .issue-tag{ font-size:1.6rem; margin-bottom:10px; display:block; }
+
+  /* COPING / BREATHING */
+  .coping{ background:var(--paper-2); border-radius:36px; }
+  .coping-grid{ display:grid; grid-template-columns:0.95fr 1.05fr; gap:48px; align-items:center; }
+  .breathe-wrap{ display:flex; flex-direction:column; align-items:center; gap:18px; }
+  .breathe-stage{
+    position:relative; width:min(280px,80vw); aspect-ratio:1; display:flex; align-items:center; justify-content:center;
+  }
+  .breathe-ring{
+    position:absolute; inset:0; border-radius:50%;
+    background: radial-gradient(circle, rgba(46,196,182,0.35), rgba(46,196,182,0) 70%);
+    transform:scale(0.6);
+    transition: transform 4s ease-in-out;
+  }
+  .breathe-core{
+    position:relative; width:56%; height:56%; border-radius:50%;
+    background: linear-gradient(160deg, var(--teal), var(--teal-deep));
+    display:flex; align-items:center; justify-content:center; color:#fff; font-weight:800;
+    box-shadow:0 12px 30px rgba(30,158,146,0.4);
+    transform:scale(0.85); transition: transform 4s ease-in-out;
+  }
+  .breathe-wrap.active .breathe-ring{ transform:scale(1); }
+  .breathe-wrap.active .breathe-core{ transform:scale(1); }
+  .breathe-wrap.shrink .breathe-ring{ transform:scale(0.55); }
+  .breathe-wrap.shrink .breathe-core{ transform:scale(0.8); }
+  .breathe-label{ font-family:'Fraunces',serif; font-size:1.1rem; }
+  .breathe-controls{ display:flex; gap:12px; }
+  .btn-small{
+    padding:10px 20px; border-radius:999px; border:2px solid var(--ink); background:transparent;
+    font-weight:800; font-family:inherit; font-size:0.9rem; cursor:pointer;
+  }
+  .btn-small.primary{ background:var(--ink); color:var(--paper); }
+
+  .strategy-list{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:14px; }
+  .strategy-list li{
+    background:#fff; border-radius:16px; padding:16px 18px; box-shadow:var(--shadow);
+    display:flex; gap:14px; align-items:flex-start;
+  }
+  .strategy-num{
+    flex:none; width:32px; height:32px; border-radius:50%; background:var(--gold); color:var(--ink);
+    display:flex; align-items:center; justify-content:center; font-weight:800; font-size:0.9rem;
+  }
+  .strategy-list strong{ display:block; margin-bottom:2px; }
+  .strategy-list span.desc{ color:var(--ink-soft); font-size:0.94rem; }
+
+  /* SELF CARE */
+  .care-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:18px; }
+  .care-card{
+    padding:24px 20px; border-radius:20px; background:#fff; box-shadow:var(--shadow);
+    text-align:left;
+  }
+  .care-card .emoji{ font-size:1.8rem; }
+  .care-card h3{ font-size:1.05rem; margin:10px 0 6px; }
+  .care-card p{ margin:0; font-size:0.92rem; color:var(--ink-soft); }
+
+  /* SUPPORT */
+  .support{ background:var(--ink); color:var(--paper); border-radius:36px; }
+  .support .kicker{ color:var(--gold); }
+  .support h2{ color:var(--paper); }
+  .support p.lead{ color:#D9CFCF; max-width:60ch; }
+  .support-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:18px; margin-top:32px; }
+  .support-card{
+    background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.14);
+    border-radius:20px; padding:24px;
+  }
+  .support-card h3{ color:#fff; font-size:1.1rem; margin:0 0 6px; }
+  .support-card p{ color:#CFC5C5; font-size:0.92rem; margin:0 0 14px; }
+  .support-card a.action{
+    display:inline-block; font-weight:800; color:var(--gold); text-decoration:none; border-bottom:2px solid var(--gold);
+  }
+  .urgent-banner{
+    margin-top:36px; background:var(--coral); border-radius:18px; padding:20px 26px;
+    display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:space-between;
+  }
+  .urgent-banner strong{ font-size:1.05rem; }
+  .urgent-banner a{ color:#fff; font-weight:800; text-decoration:underline; }
+
+  footer{ padding:40px 0 60px; text-align:center; color:var(--ink-soft); font-size:0.88rem; }
+  footer .foot-note{ max-width:60ch; margin:0 auto 10px; }
+
+  @media (max-width: 860px){
+    nav ul{ display:none; }
+    .hero-grid, .coping-grid{ grid-template-columns:1fr; }
+    .hero-orb{ max-width:260px; margin:0 auto; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    .breathe-ring, .breathe-core{ transition:none; }
+  }
+</style>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+
+<header class="site">
+  <nav aria-label="Main">
+    <div class="logo"><span class="logo-mark" aria-hidden="true"></span> Steady</div>
+    <ul>
+      <li><a href="#whats-going-on">What's going on</a></li>
+      <li><a href="#coping">Coping toolbox</a></li>
+      <li><a href="#self-care">Self-care</a></li>
+      <li><a href="#support">Find support</a></li>
+    </ul>
+    <a class="nav-cta" href="#support">Get help now</a>
+  </nav>
+</header>
+
+<main id="main">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">For teens, aged 15&ndash;18</span>
+        <h1>If your head feels heavy. <em>You don't have to carry it alone.</em></h1>
+        <p class="lead">Steady is a space built for teenagers navigating stress, anxiety, and everyday pressure &mdash; with real coping tools, honest information, and links to people who can actually help.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#coping">Try a coping tool</a>
+          <a class="btn btn-ghost" href="#support">Find support services</a>
+        </div>
+      </div>
+      <div class="hero-orb" aria-hidden="true">
+        <span>one page.<br>zero judgment.</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="whats-going-on">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">What's going on</span>
+        <h2>Things a lot of teens are quietly dealing with</h2>
+        <p>None of this means something is wrong with you. These are some of the most common challenges reported by teenagers &mdash; and each one has real, workable ways through it.</p>
+      </div>
+      <div class="issues-grid">
+        <div class="issue-card" style="--accent:var(--coral)">
+          <span class="issue-tag">📚</span>
+          <h3>School & academic pressure</h3>
+          <p>Grades, deadlines, and comparing yourself to everyone else can build up fast. It's one of the top stressors reported by students in grades 9&ndash;12.</p>
+        </div>
+        <div class="issue-card" style="--accent:var(--gold)">
+          <span class="issue-tag">💭</span>
+          <h3>Anxiety & racing thoughts</h3>
+          <p>That tight-chest, can't-switch-off feeling before a test, a text, or a social event. Very common, very treatable, and not something to just "push through."</p>
+        </div>
+        <div class="issue-card" style="--accent:var(--teal)">
+          <span class="issue-tag">🫂</span>
+          <h3>Relationships & belonging</h3>
+          <p>Friendship shifts, family conflict, and the pressure to fit in all affect mental health &mdash; especially during the teen years when identity is still forming.</p>
+        </div>
+        <div class="issue-card" style="--accent:var(--lavender)">
+          <span class="issue-tag">🪞</span>
+          <h3>Body image & identity</h3>
+          <p>Social media makes comparison constant. Feeling unsure about how you look or who you are doesn't make you dramatic &mdash; it makes you a teenager in 2026.</p>
+        </div>
+        <div class="issue-card" style="--accent:var(--coral-deep)">
+          <span class="issue-tag">🌙</span>
+          <h3>Sleep & burnout</h3>
+          <p>Late nights, early alarms, and a packed schedule catch up with your mood and focus faster than most people realize.</p>
+        </div>
+        <div class="issue-card" style="--accent:var(--teal-deep)">
+          <span class="issue-tag">📱</span>
+          <h3>Digital overload</h3>
+          <p>Constant notifications and comparison culture can leave you wired and drained at the same time. Your attention is allowed to be offline sometimes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="coping" class="coping">
+    <div class="wrap coping-grid">
+      <div>
+        <span class="kicker">Coping toolbox</span>
+        <h2>A minute to reset</h2>
+        <p style="color:var(--ink-soft); margin-bottom:26px;">This is a simple paced-breathing exercise: in for 4, hold for 4, out for 6. Follow the circle. Come back to it whenever things feel like too much.</p>
+        <div class="breathe-wrap" id="breatheWrap">
+          <div class="breathe-stage">
+            <div class="breathe-ring"></div>
+            <div class="breathe-core"><span class="breathe-label" id="breatheLabel">Ready</span></div>
+          </div>
+          <div class="breathe-controls">
+            <button class="btn-small primary" id="breatheStart">Start breathing</button>
+            <button class="btn-small" id="breatheStop">Stop</button>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h3 style="margin-top:0;">More ways to cope, on the spot</h3>
+        <ul class="strategy-list">
+          <li>
+            <div class="strategy-num">1</div>
+            <div><strong>Name it out loud</strong><span class="desc">Say what you're feeling in one sentence, even just to yourself. Naming an emotion lowers its intensity.</span></div>
+          </li>
+          <li>
+            <div class="strategy-num">2</div>
+            <div><strong>5-4-3-2-1 grounding</strong><span class="desc">Notice 5 things you see, 4 you can touch, 3 you hear, 2 you smell, 1 you taste. Brings your brain back to the room.</span></div>
+          </li>
+          <li>
+            <div class="strategy-num">3</div>
+            <div><strong>Move your body for 5 minutes</strong><span class="desc">A short walk, stretch, or shake-out changes your body chemistry, not just your mood.</span></div>
+          </li>
+          <li>
+            <div class="strategy-num">4</div>
+            <div><strong>Text one person</strong><span class="desc">You don't need the perfect words. "Rough day, can we talk later?" counts as reaching out.</span></div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="self-care">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Self-care</span>
+        <h2>Small habits that actually add up</h2>
+        <p>Self-care isn't a spa day. For most teens it's smaller and more boring than that &mdash; and it works anyway.</p>
+      </div>
+      <div class="care-grid">
+        <div class="care-card"><span class="emoji">🛌</span><h3>Protect your sleep window</h3><p>Aim for a consistent bedtime, even on weekends. Phones out of reach helps more than any app.</p></div>
+        <div class="care-card"><span class="emoji">📓</span><h3>Brain-dump before bed</h3><p>Write down whatever's looping in your head. It doesn't need to make sense &mdash; it just needs to leave your head.</p></div>
+        <div class="care-card"><span class="emoji">🥗</span><h3>Eat something real</h3><p>Skipping meals when stressed is common but makes anxiety and focus worse. Regular meals steady your mood.</p></div>
+        <div class="care-card"><span class="emoji">🚶</span><h3>Get outside daily</h3><p>Even 10 minutes of daylight and movement measurably helps regulate sleep and mood.</p></div>
+        <div class="care-card"><span class="emoji">🔕</span><h3>Take a scroll break</h3><p>Mute or unfollow accounts that leave you feeling worse. Curating your feed is a real coping skill.</p></div>
+        <div class="care-card"><span class="emoji">🎨</span><h3>Do one useless thing</h3><p>Something with no goal, grade, or audience &mdash; drawing, music, a walk. Unproductive time is not wasted time.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="support" class="support">
+    <div class="wrap">
+      <span class="kicker">Find support</span>
+      <h2>Talking to someone helps &mdash; here's where to start</h2>
+      <p class="lead">Coping tools help in the moment, but they're not a replacement for real support. If things feel bigger than you can manage alone, reaching out is the strongest move you can make.</p>
+
+      <div class="support-grid">
+        <div class="support-card">
+          <h3>Someone you already trust</h3>
+          <p>A parent, school counselor, coach, or relative. You don't need a script &mdash; "I haven't been okay lately" is a complete sentence.</p>
+        </div>
+        <div class="support-card">
+          <h3>Your school counselor</h3>
+          <p>Free, confidential (with some safety exceptions), and used to talking with people your age about exactly this.</p>
+        </div>
+        <div class="support-card">
+          <h3>A therapist</h3>
+          <p>If stress or&nbsp; any strong feelings &nbsp; escalate to an unbearable extent, don't be afraid to reach out to a therapist in your area.</p>
+</div>
+</div>
+
+      <div class="urgent-banner">
+        <strong>If you're in immediate danger or thinking about suicide, please reach out right now:</strong>
+        <span> <strong>Call 1199</strong>— call 1199 for the Kenya Red Cross Society mental health and emergency</span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="foot-note">Steady is an information and coping-skills resource. It isn't a substitute for professional care, diagnosis, or treatment. If something here doesn't sit right for your situation, a doctor, therapist, or school counselor can help further.</p>
+    <p>Built for teens, by a teen. 🌤️</p>
+  </div>
+</footer>
+
+<script>
+  const wrap = document.getElementById('breatheWrap');
+  const label = document.getElementById('breatheLabel');
+  const startBtn = document.getElementById('breatheStart');
+  const stopBtn = document.getElementById('breatheStop');
+  let cycleTimer = null;
+
+  function runCycle(){
+    wrap.classList.remove('shrink');
+    wrap.classList.add('active');
+    label.textContent = 'Breathe in';
+    setTimeout(()=>{ label.textContent = 'Hold'; }, 4000);
+    setTimeout(()=>{
+      wrap.classList.remove('active');
+      wrap.classList.add('shrink');
+      label.textContent = 'Breathe out';
+    }, 8000);
+  }
+
+  startBtn.addEventListener('click', () => {
+    if (cycleTimer) return;
+    runCycle();
+    cycleTimer = setInterval(runCycle, 14000);
+  });
+
+  stopBtn.addEventListener('click', () => {
+    clearInterval(cycleTimer);
+    cycleTimer = null;
+    wrap.classList.remove('active','shrink');
+    label.textContent = 'Ready';
+  });
+</script>
+
+</body>
+</html>
